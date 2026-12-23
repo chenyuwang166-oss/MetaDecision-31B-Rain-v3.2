@@ -1,0 +1,65 @@
+{
+  "adapter": {
+    "files": {
+      "adapter_config.json": {
+        "sha256": "904a4a9b940773f54af995d33172ebaa36d100a9493784187b529903ae940d24",
+        "size": 23502
+      },
+      "adapter_model.safetensors": {
+        "sha256": "304a7205676366ca8fc44b013c9c9dfdf4e328297ad7e334a69784c9a34736d5",
+        "size": 494595176
+      }
+    },
+    "format": "peft-lora",
+    "merged": false,
+    "subdir": "adapter"
+  },
+  "arm": "trained",
+  "excluded_repository_documents": [
+    "README.md",
+    ".gitattributes"
+  ],
+  "files": {
+    "chat_template.jinja": {
+      "sha256": "ae53464bf3be25802b3a5b37def7fd89667067d7577049b3b2d74c4d8de4c6d4",
+      "size": 18683
+    },
+    "config.json": {
+      "sha256": "b100d85e571c25b688e82919d819253063a1defb0e6cee3b9b1c1fbad99bd0c2",
+      "size": 18711
+    },
+    "generation_config.json": {
+      "sha256": "70110aa886fa7ee25ce47346d102dd29ca5f967500490b4362fc72068e1db70a",
+      "size": 208
+    },
+    "model.safetensors": {
+      "sha256": "1b9b1d622a93f02c0d33f98e502f233b5d707443af6ddc464ed0bf5498506c20",
+      "size": 23265352448
+    },
+    "processor_config.json": {
+      "sha256": "32bdf45d2ad4cc29a0822ddd157a182de76644f0419a6228d151495256e9813c",
+      "size": 1689
+    },
+    "tokenizer.json": {
+      "sha256": "cc8d3a0ce36466ccc1278bf987df5f71db1719b9ca6b4118264f45cb627bfe0f",
+      "size": 32169626
+    },
+    "tokenizer_config.json": {
+      "sha256": "b8045a4576903e86903291d5cbdd4adfc8859e9ce3c98621bdbd957f73ed394b",
+      "size": 3728
+    }
+  },
+  "format": "compressed-tensors",
+  "identity_sha256": "34a38a9416c5190ca0247e894033b5e1f79e882f8f13a5d95187e1cd5c2b5894",
+  "pricing_base_model": "google/gemma-4-31B-it",
+  "publish_authority": "repository owner",
+  "repo_id": "MeTask-Rain/metask-jev-rain-31B-trained",
+  "revision": null,
+  "served_base": {
+    "files_byte_identical": true,
+    "model_sha256": "ca750c75ea690276947dfc6d3c775668282e9180e4c56f180bfad912fed606a5",
+    "repo_id": "google/gemma-4-31B-it-qat-w4a16-ct",
+    "revision": "52f3f65bc7a02d555763bc923bd1d9094898219d"
+  },
+  "status": "UNPUBLISHED_ADAPTER_PINNED"
+}

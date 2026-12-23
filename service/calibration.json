@@ -1,0 +1,40 @@
+{
+  "models": {
+    "metask-gemma4-31b-lora-w4a16": {
+      "fallback": {
+        "noul_calibration": {
+          "p_cal": 0.898
+        },
+        "placeholder": false,
+        "temperature_by_kind": {
+          "choice": 1.189207115002721,
+          "noul": "one_bin",
+          "score": 1.4142135623730951
+        }
+      },
+      "fast": {
+        "noul_calibration": {
+          "p_cal": 0.898
+        },
+        "placeholder": false,
+        "temperature_by_kind": {
+          "choice": 1.189207115002721,
+          "noul": "one_bin",
+          "score": 1.4142135623730951
+        }
+      },
+      "placeholder": false,
+      "slow": {
+        "noul_calibration": {
+          "p_cal": 0.898
+        },
+        "placeholder": false,
+        "temperature_by_kind": {
+          "choice": 1.189207115002721,
+          "noul": "one_bin",
+          "score": 1.4142135623730951
+        }
+      }
+    }
+  }
+}
