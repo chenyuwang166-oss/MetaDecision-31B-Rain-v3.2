@@ -27,7 +27,7 @@ Latency covers the serial public decision workload after each cold start on one 
 In one Bash terminal, download the files into a new folder and enter it:
 
 ```bash
-REVISION='PENDING_REVISION'
+REVISION='630fc1d52ccc7b64becb3ee01fdc3be1a8477a77'
 hf download MeTask-Rain/MetaDecision-31B-Rain-v3.2 --revision "$REVISION" --local-dir MetaDecision-31B-Rain-v3.2 && cd MetaDecision-31B-Rain-v3.2
 ```
 

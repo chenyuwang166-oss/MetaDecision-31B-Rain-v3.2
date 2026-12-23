@@ -24,38 +24,4 @@ Latency covers the serial public decision workload after each cold start on one 
 
 ## Run
 
-Use one Bash terminal in a fresh writable directory. Set the uploaded release revision before running:
-
-```bash
-MODEL_NAME='MetaDecision-31B-Rain-v3.2'
-MODEL_REPO='MeTask-Rain/MetaDecision-31B-Rain-v3.2'
-MODEL_REVISION='PENDING_REVISION'
-set -euo pipefail
-[[ "$MODEL_REVISION" =~ ^[[:xdigit:]]{40}$ ]]
-MODEL="$PWD/model"
-WORK="$PWD/work"
-mkdir "$MODEL" "$WORK"
-hf download "$MODEL_REPO" --revision "$MODEL_REVISION" --local-dir "$MODEL"
-PKG="$MODEL/service"
-IMAGE=vllm/vllm-openai@sha256:a4a4c0437bf7240089da5f08aa370c4aee17ae5290f7a3b468825ee26c4c3a6b
-(cd "$PKG" && python3 -B pkg_check.py && python3 -B selftest.py --offline)
-docker pull "$IMAGE"
-docker run -d --name decision-service --init --gpus '"device=0"' --network none --read-only --shm-size 8g \
-  -v "$PKG":/pkg:ro -v "$MODEL":/model:ro -v "$WORK":/work \
-  --entrypoint bash "$IMAGE" /pkg/serve.sh --model /model --state-dir /work/state --run-id run1
-```
-
-Check readiness:
-
-```bash
-docker logs decision-service
-docker exec decision-service python3 -c 'import urllib.request; print(urllib.request.urlopen("http://localhost:8000/health").read().decode())'
-```
-
-Wait for `"status": "ok"` before sending requests. After use:
-
-```bash
-docker stop -t 40 decision-service && docker rm decision-service
-```
-
-Use a new work directory and container for each run.
+The commands are in the README at the root of the Hugging Face repository `MeTask-Rain/MetaDecision-31B-Rain-v3.2`.

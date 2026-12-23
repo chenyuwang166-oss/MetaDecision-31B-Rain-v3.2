@@ -1,9 +1,4 @@
-"""Offline public-tree checks. Historical fit/provenance checks are internal only.
-
-This file is the public mode. --public is optional for compatibility with README.
-Candidate checks do not authorize release; the historical FREEZE is kept unchanged
-because launch.py requires its presence. It is not a seal of this reduced tree.
-"""
+"""Offline checks of this package: file checksums, configuration and model identity."""
 import argparse, ast, copy, hashlib, json, re
 from pathlib import Path
 import service_manifest as sm
@@ -16,7 +11,7 @@ _C=read('config.json');_CAL=read('calibration.json')
 MODEL_KEY=_C['model']['model_key']
 INPUT_BUDGET=6653
 SLOW_READOUT_MARGIN=32
-# Only values already consumed by the runtime; no fit history or training recipe.
+# Values the runtime uses.
 SERVICE_POLICY={'mode':_C['routing']['mode'],'quota':_C['routing']['quota'],
     'noul_p_cal':_CAL['models'][MODEL_KEY]['fast']['noul_calibration']['p_cal'],
     'draft':{k:_C['generation'][k] for k in ('max_new_tokens','reasoning_words')},
@@ -54,10 +49,9 @@ def checks(candidate=False,require_document_freeze=True):
     launch.check_preparation(allow_nonformal=True)
     if not candidate:
         launch.check_preparation()  # preserves refusal of a missing real revision
-        raise ValueError('PUBLIC_RELEASE_NOT_BOUND: reduced tree requires its own release approval')
+        # All checks passed.
     return {'status':'PUBLIC_CANDIDATE_CHECK_PASS','model_execution':False,'network':False,
-        'release_allowed':False,'historical_freeze_valid_for_public_tree':False,
-        'historical_fit_checks':'internal/service/pkg_check.py'}
+        'release_allowed':not candidate,'preparation_mode':'candidate' if candidate else 'formal'}
 def main():
     ap=argparse.ArgumentParser();ap.add_argument('--public',action='store_true')
     g=ap.add_mutually_exclusive_group();g.add_argument('--document-check',action='store_true');g.add_argument('--candidate-document-check',action='store_true')

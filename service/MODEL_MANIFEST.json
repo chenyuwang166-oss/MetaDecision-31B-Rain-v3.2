@@ -53,13 +53,13 @@
   "identity_sha256": "34a38a9416c5190ca0247e894033b5e1f79e882f8f13a5d95187e1cd5c2b5894",
   "pricing_base_model": "google/gemma-4-31B-it",
   "publish_authority": "repository owner",
-  "repo_id": "MeTask-Rain/metask-jev-rain-31B-trained",
-  "revision": null,
+  "repo_id": "MeTask-Rain/MetaDecision-31B-Rain-v3.2",
+  "revision": "2300f85be74722aba962ce752f92e01c347a4ed4",
   "served_base": {
     "files_byte_identical": true,
     "model_sha256": "ca750c75ea690276947dfc6d3c775668282e9180e4c56f180bfad912fed606a5",
     "repo_id": "google/gemma-4-31B-it-qat-w4a16-ct",
     "revision": "52f3f65bc7a02d555763bc923bd1d9094898219d"
   },
-  "status": "UNPUBLISHED_ADAPTER_PINNED"
+  "status": "published"
 }
